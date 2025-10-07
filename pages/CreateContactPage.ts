@@ -1,0 +1,93 @@
+import { Locator, Page } from '@playwright/test';
+
+export class CreateContactPage {
+
+    readonly page: Page;
+    readonly firstNameInput: Locator;
+    readonly lastNameInput: Locator;
+    readonly organizationInput: Locator;
+    readonly emailInput: Locator;
+    readonly phoneInput: Locator;
+    readonly addressInput: Locator;
+    readonly cityInput: Locator;
+    readonly provinceInput: Locator;
+    readonly countryInput: Locator;
+    readonly postalCodeInput: Locator;
+    readonly saveButton: Locator;
+    readonly createContactSuccessMessage: Locator;
+    readonly organizationErrorMessage: Locator;
+    readonly duplicateErrorMessage: Locator;
+
+
+
+    constructor(page: Page) {
+        this.page = page;
+        this.firstNameInput = page.getByLabel('First name:');
+        this.lastNameInput = page.getByLabel('Last name:');
+        this.organizationInput = page.getByLabel('Organization:');
+        this.emailInput = page.getByLabel('Email:');
+        this.phoneInput = page.getByLabel('Phone:');
+        this.addressInput = page.getByLabel('Address:');
+        this.cityInput = page.getByLabel('City:');
+        this.provinceInput = page.getByLabel('Province/State:');
+        this.countryInput = page.getByLabel('Country:');
+        this.postalCodeInput = page.getByLabel('Postal code:');
+        this.saveButton = page.getByRole('button', { name: 'Create Contact' });
+        this.createContactSuccessMessage = page.getByText('Contact created');
+        this.organizationErrorMessage = page.getByText('The organization field is required.');
+        this.duplicateErrorMessage = page.getByText('The email has already been taken.');
+
+    }
+    async addFirstName(firstName: string, ): Promise<void> {
+        await this.firstNameInput.fill(firstName);
+    }
+
+    async addLastName(lastName: string): Promise<void> {
+        await this.lastNameInput.fill(lastName);
+    }
+
+    async addOrganizationbyIndex(index: number): Promise<void> {
+        
+        const option = await this.organizationInput.locator('option').all();
+        const value = await option[index].getAttribute('value');
+        await this.organizationInput.selectOption(value!);
+
+    }
+
+    async addEmail(email: string): Promise<void> {
+        await this.emailInput.fill(email);
+    }
+
+    async addPhone(phone: string): Promise<void> {
+        await this.phoneInput.fill(phone);
+    }
+
+    async addAddress(address: string): Promise<void> {
+        await this.addressInput.fill(address);
+    }
+
+    async addCity(city: string): Promise<void> {
+        await this.cityInput.fill(city);
+    }
+
+    async addProvince(province: string): Promise<void> {
+        await this.provinceInput.fill(province);
+    }
+
+    async addCountrybyIndex(index: number): Promise<void> {
+        const country = await this.countryInput.locator('option').all();
+        const value = await country[index].getAttribute('value');
+        await this.countryInput.selectOption(value!);   
+
+    }
+
+    async addPostalCode(postalCode: string): Promise<void> {
+        await this.postalCodeInput.fill(postalCode);
+    }
+
+    async saveContact(): Promise <void> {
+        await this.saveButton.click();
+
+    }
+
+}
