@@ -1,5 +1,4 @@
 import { expect, test } from '@playwright/test';
-
 import { LoginPage } from '../../pages/LoginPage';
 import { CrmPage } from '../../pages/CrmPage';
 import { CreateContactPage } from '../../pages/CreateContactPage';
