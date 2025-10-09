@@ -52,58 +52,8 @@ export class CreateContactPage {
         await this.organizationInput.selectOption(value!);
     }
 
-    /*async addOrganizationByName(name: string): Promise<void> {
-        await this.organizationInput.click();
-        await this.organizationInput.locator('option').first().waitFor({ state: 'visible' });
-
-        const options = await this.organizationInput.locator('option').all();
-        for (const option of options) {
-            const optionText = (await option.textContent())?.trim();
-            if (optionText === name) {
-                const value = await option.getAttribute('value');
-                await this.organizationInput.selectOption(value!);
-                return;
-            }
-        }
-
-        throw new Error(`Option with name "${name}" not found in organization dropdown`);
-    }*/
-    /*async addOrganizationByName(name: string): Promise<void> {
-        await this.organizationInput.click();
-        const option = this.page.getByRole('option', { name });
-        await option.click();
-    }*/
-
-
-    /*
     async addOrganizationByName(name: string): Promise<void> {
-    await this.organizationInput.click(); // ensure dropdown is opened
-    const options = await this.organizationInput.locator('option').all();
-    for (const option of options) {
-        const optionText = await option.textContent();
-        if (optionText?.trim() === name) {
-            const value = await option.getAttribute('value');
-            await this.organizationInput.selectOption(value!);
-            return;
-        }
-    }
-    throw new Error(`Option with name "${name}" not found in organization dropdown`);
-}
-    */
-
-    async addOrganizationByName(name: string): Promise<void> {
-
-        const tagName = await this.organizationInput.evaluate(el => el.tagName.toLowerCase());
-
-        if (tagName === 'select') {
-            await this.organizationInput.selectOption({ label: name });
-        } else {
-            await this.organizationInput.click();
-            const dropdownList = this.page.locator('[role="listbox"], .select__menu, .dropdown-menu');
-            await dropdownList.waitFor({ state: 'visible', timeout: 5000 });
-            const option = dropdownList.getByRole('option', { name });
-            await option.first().click();
-        }
+        await this.organizationInput.selectOption({ label: name });
     }
 
     async addEmail(email: string): Promise<void> {
