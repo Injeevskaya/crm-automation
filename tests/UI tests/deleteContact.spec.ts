@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 import { LoginPage } from '../../pages/LoginPage';
-import { CrmPage } from '../../pages/CrmPage';
+import { DashboardPage } from '../../pages/DashboardPage';
 import { CreateContactPage } from '../../pages/CreateContactPage';
 import dotenv from 'dotenv';
 import { faker } from '@faker-js/faker';
@@ -9,21 +9,22 @@ dotenv.config();
 
 test.describe('Deleting Contact UI tests', () => {
     let loginPage: LoginPage;
-    let crmPage: CrmPage;
+    let dashboardPage: DashboardPage;
     let createContactPage: CreateContactPage;
 
     test.beforeEach(async ({ page }) => {
         loginPage = new LoginPage(page);
-        crmPage = new CrmPage(page);
+        dashboardPage = new DashboardPage(page);
         createContactPage = new CreateContactPage(page);
 
         await loginPage.openHomePage();
         await loginPage.login(process.env.username as string, process.env.password as string);
         await expect(page).toHaveURL(process.env.BASE_URL_UI as string);
-        await expect(crmPage.isHeaderVisible()).toBeTruthy();
+        await expect(dashboardPage.isHeaderVisible()).toBeTruthy();
     });
 
     test('Positive flow: Delete an existing contact', async ({ page }) => {
+        
         // Navigate to Contacts page
         // Open existing contact
         // Click on the Delete button

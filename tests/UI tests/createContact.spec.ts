@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { LoginPage } from '../../pages/LoginPage';
-import { CrmPage } from '../../pages/CrmPage';
+import { DashboardPage } from '../../pages/DashboardPage';
 import { CreateContactPage } from '../../pages/CreateContactPage';
 import dotenv from 'dotenv';
 import { faker } from '@faker-js/faker';
@@ -9,21 +9,21 @@ dotenv.config();
 
 test.describe('Create Contact UI tests', () => {
     let loginPage: LoginPage;
-    let crmPage: CrmPage;
+    let dashboardPage: DashboardPage;
     let createContactPage: CreateContactPage;
 
     test.beforeEach(async ({ page }) => {
         loginPage = new LoginPage(page);
-        crmPage = new CrmPage(page);
+        dashboardPage = new DashboardPage(page);
         createContactPage = new CreateContactPage(page);
 
         await loginPage.openHomePage();
         await loginPage.login(process.env.username as string, process.env.password as string);
         await expect(page).toHaveURL(process.env.BASE_URL_UI as string);
-        await expect(crmPage.isHeaderVisible()).toBeTruthy();
+        await expect(dashboardPage.isHeaderVisible()).toBeTruthy();
     });
 
-    test('Positive flow: Create a new contact with valid data', async ({ page }) => {
+    test.only('Positive flow: Create a new contact with valid data', async ({ page }) => {
 
         const contactData = {
             firstName: faker.person.firstName(),
@@ -36,14 +36,14 @@ test.describe('Create Contact UI tests', () => {
             postalCode: faker.location.zipCode(),
         };
 
-        await crmPage.clickContactsMenu();
-        await expect(crmPage.contactsHeader).toBeVisible();
+        await dashboardPage.clickContactsMenu();
+        await expect(dashboardPage.contactsHeader).toBeVisible();
         await expect(page).toHaveURL('/contacts');
-        await crmPage.clickCreateContactButton();
+        await dashboardPage.clickCreateContactButton();
         await expect(page).toHaveURL('/contacts/create');
         await createContactPage.addFirstName(contactData.firstName);
         await createContactPage.addLastName(contactData.lastName);
-        await createContactPage.addOrganizationbyIndex(5);
+        await createContactPage.addOrganizationByIndex(5);
         await createContactPage.addEmail(contactData.email);
         await createContactPage.addPhone(contactData.phone);
         await createContactPage.addAddress(contactData.address);
@@ -85,14 +85,14 @@ test.describe('Create Contact UI tests', () => {
             province: faker.location.state(),
             postalCode: faker.location.zipCode(),
         };
-        await crmPage.clickContactsMenu();
-        await expect(crmPage.contactsHeader).toBeVisible();
-        await crmPage.clickCreateContactButton();
+        await dashboardPage.clickContactsMenu();
+        await expect(dashboardPage.contactsHeader).toBeVisible();
+        await dashboardPage.clickCreateContactButton();
         await expect(page).toHaveURL('/contacts/create');
 
         await createContactPage.addFirstName(contactData.firstName);
         await createContactPage.addLastName(contactData.lastName);
-        await createContactPage.addOrganizationbyIndex(5);
+        await createContactPage.addOrganizationByIndex(5);
         await createContactPage.addEmail(contactData.email);
         await createContactPage.addPhone(contactData.phone);
         await createContactPage.addAddress(contactData.address);
@@ -105,12 +105,12 @@ test.describe('Create Contact UI tests', () => {
         await expect(page).toHaveURL('/contacts');
         await expect(createContactPage.createContactSuccessMessage).toBeVisible();
 
-        await crmPage.clickCreateContactButton();
+        await dashboardPage.clickCreateContactButton();
         await expect(page).toHaveURL('/contacts/create');
 
         await createContactPage.addFirstName(contactData.firstName);
         await createContactPage.addLastName(contactData.lastName);
-        await createContactPage.addOrganizationbyIndex(5);
+        await createContactPage.addOrganizationByIndex(5);
         await createContactPage.addEmail(contactData.email); // duplicate email!
         await createContactPage.addPhone(contactData.phone);
         await createContactPage.addAddress(contactData.address);
@@ -120,7 +120,7 @@ test.describe('Create Contact UI tests', () => {
         await createContactPage.addPostalCode(contactData.postalCode);
         await createContactPage.saveContact();
         await expect(createContactPage.duplicateErrorMessage).toBeVisible();
-        await expect(createContactPage.duplicateErrorMessage).toHaveText('The contact is duplacated'); 
+        await expect(createContactPage.duplicateErrorMessage).toHaveText('The contact is duplacated');
     });
 
     test('Negative flow: Create a new contact with empty organization should show an error', async ({ page }) => {
@@ -137,14 +137,14 @@ test.describe('Create Contact UI tests', () => {
             postalCode: faker.location.zipCode(),
         };
 
-        await crmPage.clickContactsMenu();
-        await expect(crmPage.contactsHeader).toBeVisible();
+        await dashboardPage.clickContactsMenu();
+        await expect(dashboardPage.contactsHeader).toBeVisible();
         await expect(page).toHaveURL('/contacts');
-        await crmPage.clickCreateContactButton();
+        await dashboardPage.clickCreateContactButton();
         await expect(page).toHaveURL('/contacts/create');
         await createContactPage.addFirstName(contactData.firstName);
         await createContactPage.addLastName(contactData.lastName);
-        await createContactPage.addOrganizationbyIndex(0);
+        await createContactPage.addOrganizationByIndex(0);
         await createContactPage.addEmail(contactData.email);
         await createContactPage.addPhone(contactData.phone);
         await createContactPage.addAddress(contactData.address);

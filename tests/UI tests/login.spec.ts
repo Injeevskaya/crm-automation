@@ -1,18 +1,18 @@
 import { test, expect } from '@playwright/test';
 import dotenv from 'dotenv';
-import { LoginPage } from '../../pages/LoginPage'
-import { CrmPage } from '../../pages/CrmPage'
+import { LoginPage } from '../../pages/LoginPage';
+import { DashboardPage } from '../../pages/DashboardPage';
 const BASE_URL_UI = process.env.BASE_URL_UI as string;
 dotenv.config()
 
 
 test.describe('Create Contact UI tests', () => {
     let loginPage: LoginPage;
-    let crmPage: CrmPage;
+    let dashboardPage: DashboardPage;
 
     test.beforeEach(async ({ page }) => {
         loginPage = new LoginPage(page);
-        crmPage = new CrmPage(page);
+        dashboardPage = new DashboardPage(page);
     });
 
     test('Login with valid credentials', async ({ page }) => {
@@ -20,8 +20,8 @@ test.describe('Create Contact UI tests', () => {
         await loginPage.openHomePage();
         await loginPage.login(process.env.username as string, process.env.password as string);
         await expect(page).toHaveURL(BASE_URL_UI);
-        await expect(crmPage.isHeaderVisible()).toBeTruthy();
-        await expect(crmPage.welcomeMessage).toBeVisible();
+        await expect(dashboardPage.isHeaderVisible()).toBeTruthy();
+        await expect(dashboardPage.welcomeMessage).toBeVisible();
     });
 
     test('Login with invalid credentials', async ({ page }) => {
